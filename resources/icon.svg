@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#e0e7ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景圆角矩形 -->
+  <rect x="32" y="32" width="448" height="448" rx="96" ry="96" fill="url(#bg)"/>
+
+  <!-- 闪电图标 (CC) -->
+  <g transform="translate(256,256)">
+    <!-- 简化的闪电 + 终端提示符 -->
+    <path d="M-60,-140 L20,-30 L-20,-30 L40,140 L10,10 L50,10 Z"
+          fill="url(#bolt)" stroke="none"/>
+
+    <!-- 装饰性圆点 -->
+    <circle cx="-110" cy="-120" r="18" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="120" cy="-120" r="12" fill="rgba(255,255,255,0.2)"/>
+    <circle cx="-100" cy="130" r="14" fill="rgba(255,255,255,0.2)"/>
+  </g>
+</svg>
