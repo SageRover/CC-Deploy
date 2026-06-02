@@ -1,0 +1,53 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  build-windows:
+    name: Windows 构建
+    runs-on: windows-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 生成图标
+        run: npm run generate-icon
+
+      - name: 构建渲染进程 (Vite)
+        run: npm run build:renderer
+
+      - name: 构建 Electron 安装包
+        run: npx electron-builder --win --publish never
+
+      - name: 上传安装包 (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CC-Deploy-Windows-Installer
+          path: release/*.exe
+          retention-days: 30
+
+      # 只有 tag 推送才创建 Release
+      - name: 创建 GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
